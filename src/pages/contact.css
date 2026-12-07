@@ -1,0 +1,291 @@
+/* =========================
+   GLOBAL THEMES
+========================= */
+
+body.light-mode {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--site-background-light);
+  background-attachment: fixed;
+  color: #334155;
+}
+
+body.dark-mode {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--site-background-dark);
+  background-attachment: fixed;
+  color: #E2E8F0;
+}
+
+/* =========================
+   CONTACT CONTAINER
+========================= */
+
+.contact-container {
+  background: #DBEAFE;
+  padding: 70px 40px 40px;
+  border-radius: 10px;
+  max-width: 900px;
+  width: 870px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  margin: 50px auto;
+  transition: 0.3s ease;
+}
+
+/* Dark mode container */
+body.dark-mode .contact-container {
+  background: #14223A;
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.05);
+}
+
+.contact-container h2 {
+  color: #2563EB;
+  margin-bottom: 25px;
+  font-size: 32px;
+}
+
+/* Dark heading */
+body.dark-mode .contact-container h2 {
+  color: #14B8A6;
+}
+
+.contact-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* =========================
+   CONTACT CARDS
+========================= */
+
+.contact-cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.contact-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 200px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark cards */
+body.dark-mode .contact-card {
+  background: #1B2B45;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.05);
+}
+
+.contact-card h4 {
+  color: #2563EB;
+  margin-bottom: 10px;
+}
+
+body.dark-mode .contact-card h4 {
+  color: #14B8A6;
+}
+
+/* =========================
+   FORM INPUTS
+========================= */
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  color: #334155;
+}
+
+/* Dark inputs */
+body.dark-mode input,
+body.dark-mode textarea {
+  background: #1B2B45;
+  color: #E2E8F0;
+}
+
+textarea {
+  height: 110px;
+  resize: none;
+}
+
+/* =========================
+   FILE UPLOAD
+========================= */
+
+.custom-file-upload {
+  display: inline-block;
+  padding: 12px 20px;
+  cursor: pointer;
+  border: 2px dashed #2563EB;
+  border-radius: 8px;
+  background: #fff;
+  color: #2563EB;
+  font-weight: bold;
+  width: 100%;
+  text-align: center;
+  transition: 0.3s;
+}
+
+/* Hover */
+.custom-file-upload:hover {
+  background: #1D4ED8;
+  color: #fff;
+}
+
+/* Dark upload */
+body.dark-mode .custom-file-upload {
+  background: #1B2B45;
+  color: #14B8A6;
+  border-color: #14B8A6;
+}
+
+body.dark-mode .custom-file-upload:hover {
+  background: #14B8A6;
+  color: #0B1220;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+.image-preview {
+  margin-top: 10px;
+  padding: 10px;
+  background: #E6F7F5;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 14px;
+  color: #334155;
+}
+
+body.dark-mode .image-preview {
+  background: #1B2B45;
+  color: #CBD5E1;
+}
+
+.image-preview img {
+  max-width: 100%;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+/* =========================
+   BUTTON (MODERN PILL)
+========================= */
+
+button {
+  margin-top: 10px;
+  padding: 10px 25px;
+  border: 2px solid #2563EB;
+  background: #fff;
+  color: #2563EB;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+button:hover {
+  background: #1D4ED8;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* Dark button */
+body.dark-mode button {
+  background: #1B2B45;
+  color: #14B8A6;
+  border-color: #14B8A6;
+}
+
+body.dark-mode button:hover {
+  background: #14B8A6;
+  color: #0B1220;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.msg {
+  margin-top: 10px;
+  font-size: 14px;
+  color: red;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+  .contact-container {
+    width: 80%;
+    padding: 60px 30px;
+  }
+
+  .contact-card {
+    width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    width: 90%;
+    padding: 50px 25px;
+  }
+
+  .contact-container h2 {
+    font-size: 26px;
+  }
+
+  .contact-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-card {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-container {
+    width: 95%;
+    padding: 40px 20px;
+  }
+
+  input,
+  textarea {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .contact-container h2 {
+    font-size: 22px;
+  }
+}

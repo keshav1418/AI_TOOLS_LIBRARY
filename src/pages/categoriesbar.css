@@ -1,0 +1,658 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* =========================
+   THEMES
+========================= */
+
+body.light-mode {
+  background: var(--site-background-light);
+  background-attachment: fixed;
+  color: #10233F;
+}
+
+body.dark-mode {
+  background: var(--site-background-dark);
+  background-attachment: fixed;
+  color: #E2E8F0;
+}
+
+/* =========================
+   CATEGORY SEARCH TOOLBAR
+========================= */
+
+.app-container .category-toolbar {
+  display: flex;
+  max-width: 1180px;
+  align-items: center;
+  gap: 12px;
+  margin: 24px auto 0;
+  padding: 14px;
+  border: 1px solid rgba(37, 99, 235, 0.14);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 30px rgba(16, 35, 63, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+body.dark-mode .app-container .category-toolbar {
+  border-color: #334155;
+  background: rgba(11, 18, 32, 0.88);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.app-container .category-search {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 520px;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid #DCE5F1;
+  border-radius: 14px;
+  background: #F5F8FC;
+}
+
+body.dark-mode .app-container .category-search {
+  border-color: #334155;
+  background: #14223A;
+}
+
+.app-container .category-search select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #E8EEF7;
+  color: #10233F;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+body.dark-mode .app-container .category-search select {
+  background: #1B2B45;
+  color: #E2E8F0;
+}
+
+.app-container .category-search__input-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.app-container .category-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 44px 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #10233F;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.app-container .category-search input::placeholder {
+  color: #64748B;
+}
+
+body.dark-mode .app-container .category-search input {
+  background: #0B1220;
+  color: #E2E8F0;
+}
+
+.app-container .category-search__icon {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 20px;
+  height: 20px;
+  color: #2563EB;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+body.dark-mode .app-container .category-search__icon {
+  color: #14B8A6;
+}
+
+.app-container .category-search select:focus-visible,
+.app-container .category-search input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25);
+}
+
+.app-container .category-toolbar__filters {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.app-container .category-filter {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 13px;
+  border: 1px solid #DCE5F1;
+  border-radius: 12px;
+  background: #fff;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease,
+    color 160ms ease, transform 160ms ease;
+}
+
+.app-container .category-filter:hover {
+  transform: translateY(-1px);
+  border-color: #14B8A6;
+}
+
+.app-container .category-filter.is-active {
+  border-color: #2563EB;
+  background: #EAF1FF;
+  color: #10233F;
+}
+
+.app-container .category-filter__icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.app-container .like-filter-icon {
+  color: #E11D48;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.app-container .category-filter__count {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #E8EEF7;
+  color: #10233F;
+  font-size: 0.75rem;
+}
+
+body.dark-mode .app-container .category-filter {
+  border-color: #334155;
+  background: #14223A;
+  color: #CBD5E1;
+}
+
+body.dark-mode .app-container .category-filter.is-active {
+  border-color: #14B8A6;
+  background: #12333A;
+  color: #E2E8F0;
+}
+
+body.dark-mode .app-container .category-filter__count {
+  background: #0B1220;
+  color: #E2E8F0;
+}
+
+.app-container .category-filter:focus-visible {
+  outline: 3px solid #14B8A6;
+  outline-offset: 2px;
+}
+
+/* =========================
+   RESULTS SECTION
+========================= */
+
+.results {
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.no-results {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+/* =========================
+   GRID LAYOUT
+========================= */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/* =========================
+   TOOL CARD
+========================= */
+
+.app-container .tool-card {
+  background: #ffffff;
+  padding: 20px;
+
+  border-radius: 14px;
+  text-align: center;
+
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect */
+.app-container .tool-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Dark mode */
+body.dark-mode .app-container .tool-card {
+  background: #14223A;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.app-container .tool-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.app-container .tool-card h3 {
+  margin: 10px 0 5px;
+  font-size: 16px;
+}
+
+.app-container .category {
+  font-size: 12px;
+  color: #2563EB;
+  margin-bottom: 10px;
+}
+
+/* Dark */
+body.dark-mode .app-container .category {
+  color: #14B8A6;
+}
+
+/* =========================
+   VISIT BUTTON
+========================= */
+
+.app-container .visit-btn {
+  margin-top: 8px;
+  padding: 8px 18px;
+
+  border-radius: 50px;
+  border: none;
+
+  background: #2563eb;
+  color: #fff;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.app-container .visit-btn:hover {
+  background: #1D4ED8;
+  transform: scale(1.05);
+}
+
+/* Dark */
+body.dark-mode .app-container .visit-btn {
+  background: #14B8A6;
+  color: #0B1220;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.save-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #E2E8F0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.save-btn:hover {
+  background: #CBD5E1;
+}
+
+.save-btn.saved {
+  background: #ef4444;
+  color: white;
+}
+
+/* Toggle Button */
+.saved-toggle {
+  background: #2563EB;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 820px) {
+  .app-container .category-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .app-container .category-search {
+    flex-basis: 100%;
+  }
+
+  .app-container .category-toolbar__filters {
+    width: 100%;
+  }
+
+  .app-container .category-filter {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container .category-toolbar {
+    margin: 16px 12px 0;
+    padding: 10px;
+  }
+
+  .app-container .category-search {
+    grid-template-columns: minmax(95px, 0.7fr) minmax(0, 1.3fr);
+  }
+
+  .app-container .category-search select {
+    padding: 0 7px;
+    font-size: 0.78rem;
+  }
+
+  .app-container .category-search input {
+    padding-left: 10px;
+    font-size: 0.85rem;
+  }
+
+  .app-container .category-filter {
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 0.82rem;
+  }
+}
+/* CARD */
+.app-container .tool-card {
+  position: relative;
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ❤️ LIKE BUTTON */
+.like-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: #fff;
+  border-radius: 50%;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.like-btn:hover {
+  transform: scale(1.2);
+}
+
+.like-btn.liked {
+  background: #FEE2E2;
+}
+
+/* VISIT BUTTON */
+.app-container .visit-btn {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: none;
+  background: #2563EB;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rating-disclosure {
+  max-width: 760px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+body.dark-mode .rating-disclosure {
+  color: #CBD5E1;
+}
+
+.app-container .tool-card {
+  position: relative;
+  display: flex;
+  min-height: 330px;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px 20px;
+  border: 1px solid #DCE5F1;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(16, 35, 63, 0.09);
+  transition: transform 180ms ease, box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.app-container .tool-card:hover {
+  transform: translateY(-4px);
+  border-color: #93C5FD;
+  box-shadow: 0 16px 30px rgba(16, 35, 63, 0.14);
+}
+
+body.dark-mode .app-container .tool-card {
+  border-color: #334155;
+  background: #14223A;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode .app-container .tool-card:hover {
+  border-color: #14B8A6;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+}
+
+.app-container .tool-card__actions {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.app-container .tool-action {
+  display: grid;
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #DCE5F1;
+  border-radius: 50%;
+  background: #F5F8FC;
+  color: #475569;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.app-container .tool-action:hover {
+  transform: translateY(-1px);
+  border-color: #14B8A6;
+  background: #E6F7F5;
+  color: #0F766E;
+}
+
+.app-container .tool-action:focus-visible,
+.app-container .visit-btn:focus-visible {
+  outline: 3px solid #14B8A6;
+  outline-offset: 3px;
+}
+
+.app-container .tool-action svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.app-container .like-btn.is-active {
+  border-color: #FDA4AF;
+  background: #FFF1F2;
+  color: #E11D48;
+}
+
+.app-container .save-btn.is-active {
+  border-color: #14B8A6;
+  background: #CCFBF1;
+  color: #0F766E;
+}
+
+body.dark-mode .app-container .tool-action {
+  border-color: #334155;
+  background: #0B1220;
+  color: #CBD5E1;
+}
+
+body.dark-mode .app-container .tool-action:hover {
+  border-color: #14B8A6;
+  background: #1B2B45;
+  color: #14B8A6;
+}
+
+body.dark-mode .app-container .like-btn.is-active {
+  border-color: #FB7185;
+  background: #4C1D2A;
+  color: #FDA4AF;
+}
+
+body.dark-mode .app-container .save-btn.is-active {
+  border-color: #14B8A6;
+  background: #12333A;
+  color: #5EEAD4;
+}
+
+.app-container .tool-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 18px;
+}
+
+.tool-rating__stars {
+  display: inline-flex;
+  gap: 1px;
+  color: #CBD5E1;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+.tool-rating__stars .is-filled {
+  color: #F59E0B;
+}
+
+.tool-rating__value {
+  color: #10233F;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+body.dark-mode .tool-rating__value {
+  color: #E2E8F0;
+}
+
+.app-container a.visit-btn {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563EB, #10233F);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
+  transition: transform 160ms ease, box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.app-container a.visit-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #14B8A6, #0F766E);
+  color: #0B1220;
+  box-shadow: 0 9px 18px rgba(20, 184, 166, 0.25);
+}
+
+body.dark-mode .app-container a.visit-btn {
+  background: linear-gradient(135deg, #14B8A6, #0F766E);
+  color: #0B1220;
+}
+
+body.dark-mode .app-container a.visit-btn:hover {
+  background: linear-gradient(135deg, #5EEAD4, #14B8A6);
+}

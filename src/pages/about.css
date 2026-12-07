@@ -1,0 +1,164 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   GLOBAL THEMES
+========================= */
+
+body.light-mode {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--site-background-light);
+  background-attachment: fixed;
+  color: #334155;
+}
+
+body.dark-mode {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--site-background-dark);
+  background-attachment: fixed;
+  color: #E2E8F0;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #10233F, #2563EB);
+  color: white;
+}
+
+body.dark-mode header {
+  background: linear-gradient(135deg, #14223A, #10233F);
+}
+
+header h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+header p {
+  font-size: 18px;
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.6;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+/* Dark mode card */
+body.dark-mode .about-section {
+  background: #14223A;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+}
+
+.about-section h2 {
+  text-align: center;
+  color: #2563EB;
+  margin-bottom: 30px;
+  font-size: 30px;
+}
+
+/* Dark heading */
+body.dark-mode .about-section h2 {
+  color: #14B8A6;
+}
+
+.about-section p {
+  margin-bottom: 18px;
+  line-height: 1.7;
+  font-size: 16px;
+  color: #475569;
+}
+
+/* Dark text */
+body.dark-mode .about-section p {
+  color: #CBD5E1;
+}
+
+/* =========================
+   ABOUT HEADER SECTION
+========================= */
+
+.about-header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #10233F, #2563EB);
+  color: white;
+  border-radius: 10px;
+  margin-bottom: 40px;
+}
+
+/* Dark version */
+body.dark-mode .about-header {
+  background: linear-gradient(135deg, #0B1220, #14223A);
+}
+
+.about-title {
+  font-size: 36px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.about-description {
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* =========================
+   HOVER EFFECT (OPTIONAL)
+========================= */
+
+.about-section:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  header {
+    padding: 60px 15px;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+
+  .about-section {
+    margin: 30px 15px;
+    padding: 25px;
+  }
+
+  .about-title {
+    font-size: 26px;
+  }
+
+  .about-description {
+    font-size: 16px;
+  }
+}

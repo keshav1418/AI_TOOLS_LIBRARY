@@ -1,0 +1,278 @@
+/* =========================
+   GLOBAL THEMES
+========================= */
+
+body.light-mode {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--site-background-light);
+  background-attachment: fixed;
+  color: #334155;
+}
+
+body.dark-mode {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--site-background-dark);
+  background-attachment: fixed;
+  color: #E2E8F0;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.containers {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background: linear-gradient(135deg, #F5F8FC, #DBEAFE);
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+/* Dark container */
+body.dark-mode .containers {
+  background: linear-gradient(135deg, #0B1220, #14223A);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark header */
+body.dark-mode header {
+  background: #14223A;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.05);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #2563EB;
+}
+
+/* Dark title */
+body.dark-mode header h1 {
+  color: #14B8A6;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #334155;
+}
+
+/* Dark text */
+body.dark-mode header p {
+  color: #CBD5E1;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.search-box input {
+  width: 300px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px 0 0 6px;
+  outline: none;
+  background: #fff;
+}
+
+/* Dark input */
+body.dark-mode .search-box input {
+  background: #1B2B45;
+  color: #E2E8F0;
+  border: 1px solid #334155;
+}
+
+.search-box .search-btn {
+  padding: 10px 15px;
+  border: none;
+  background: #2563EB;
+  color: white;
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Hover */
+.search-box .search-btn:hover {
+  background: #1D4ED8;
+}
+
+/* Dark button */
+body.dark-mode .search-box .search-btn {
+  background: #14B8A6;
+  color: #0B1220;
+}
+
+body.dark-mode .search-box .search-btn:hover {
+  background: #0F766E;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Dark card */
+body.dark-mode .card {
+  background: #14223A;
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.05);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   THUMBNAIL
+========================= */
+
+.thumbnail {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s;
+}
+
+.card:hover .thumbnail img {
+  transform: scale(1.08);
+}
+
+/* =========================
+   CARD CONTENT
+========================= */
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #10233F;
+}
+
+/* Dark title */
+body.dark-mode .card-content h3 {
+  color: #E2E8F0;
+}
+
+.card-content p {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* Dark text */
+body.dark-mode .card-content p {
+  color: #CBD5E1;
+}
+
+/* =========================
+   VIDEO MODAL
+========================= */
+
+.video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.video-modal iframe {
+  width: 80%;
+  height: 70%;
+  border: none;
+  border-radius: 10px;
+  background: #000;
+}
+
+/* Close button */
+.video-modal .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .search-box input {
+    width: 200px;
+  }
+
+  .video-modal iframe {
+    width: 95%;
+    height: 60%;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-box input {
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  .search-box .search-btn {
+    width: 100%;
+    border-radius: 6px;
+  }
+}
